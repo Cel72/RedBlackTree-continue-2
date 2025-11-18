@@ -1,0 +1,20 @@
+price,brand,model,year,title_status,mileage,color,vin,lot,state,country
+1025,peterbilt,truck,2010,salvage insurance,1017936,color:,1xp7d49x0ad793710,167529842,georgia,usa
+3200,ford,door,2013,clean vehicle,999999,silver,1fadp3k21dl266148,167727773,south carolina,usa
+4050,heartland,pioneer,2018,clean vehicle,1,gray,5sfpb3326je365727,167265963,pennsylvania,usa
+1880,heartland,trail,2012,clean vehicle,1,white,5sfnb2425ce237109,167266201,pennsylvania,usa
+6680,heartland,country,2011,clean vehicle,1,gray,5sfbg3524be216811,167266214,pennsylvania,usa
+0,heartland,sundance,2009,clean vehicle,1,white,5sfgf29269e031344,167266321,pennsylvania,usa
+2220,heartland,country,2010,clean vehicle,1,white,5sfbg3823ae204868,167266337,pennsylvania,usa
+3600,ford,fiesta,2018,clean vehicle,1,silver,3fadp4ej1jm128239,167458288,arizona,usa
+26000,ford,f-150,2018,clean vehicle,1,black,1ftfw1e5xjke09941,167627325,illinois,usa
+31000,ford,door,2017,clean vehicle,1,black,1ftfw1ef0hfa02688,167629024,illinois,usa
+4000,nissan,sentra,2019,clean vehicle,1,black,3n1ab7ap3ky284206,167457183,arizona,usa
+375,nissan,door,2017,salvage insurance,1,red,3n1ce2cp0hl360793,167619908,north carolina,usa
+2300,nissan,frontier,2019,clean vehicle,1,silver,1n6ad0ev9kn786557,167722414,california,usa
+0,chevrolet,door,2004,salvage insurance,0,maroon,3gnek12t74g240524,167418651,wyoming,usa
+0,ford,chassis,1994,salvage insurance,0,green,1fdee14n7rha47894,167359174,california,usa
+100,peterbilt,truck,2012,salvage insurance,0,blue,1xp4d49x1cd144875,167529787,florida,usa
+0,gmc,door,1993,salvage insurance,0,light blue,1gkfk16k5pj701631,167358601,colorado,usa
+4200,ford,door,2013,clean vehicle,0,no_color,1fadp3j23dl155179,167773673,pennsylvania,usa
+650,ford,door,2017,salvage insurance,0,black,1fadp3k21hl268441,167651911,california,usa

@@ -1,0 +1,275 @@
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class Backend implements BackendInterface {
+
+    private IterableMultiKeySortedCollectionInterface<CarEntry> carTree;
+
+    public Backend(IterableMultiKeySortedCollectionInterface<CarEntry> tree) {
+        this.carTree = tree;
+    }
+    /**
+     * Read data from CSV through path name
+     * @param path the path name of the data file
+     * @throws FileNotFoundException if the data file is not available
+     */
+/*    @Override
+    public void ReadCsv(String csvPath) throws FileNotFoundException {
+    try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
+        String line;
+        br.readLine();
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+            if(values.length >= 6) {
+                CarEntry car = new Car(
+                        values[1].trim(),
+                        values[2].trim(),
+                        Integer.parseInt(values[3].trim()),
+                        Integer.parseInt(values[0].trim()),
+                       // Integer.parseInt(values[5].trim()));
+		       (int) Float.parseFloat(values[5].trim()));
+
+	//	System.out.println("Inserting: " + car);
+//		System.out.println("Parsed Car: " + car.getBrand() + ", Mileage: " + car.getMileage());
+		carTree.insertSingleKey(car);
+		//System.out.println("Inserted into carTree: " + car.getBrand() + ", Mileage: " + car
+		
+            }
+        }
+	Iterator<CarEntry> it = carTree.iterator();
+while (it.hasNext()) {
+    CarEntry car = it.next();
+    System.out.println(car.getBrand() + ", Mileage: " + car.getMileage());
+}
+
+    } catch (IOException e) {
+        e.printStackTrace();
+        throw new FileNotFoundException("File not found or error reading the file.");
+    }
+}*/
+@Override
+public void ReadCsv(String csvPath) throws FileNotFoundException {
+    try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
+        String line;
+        br.readLine();  // Skip header line
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+            if(values.length >= 6) {
+                CarEntry car = new Car(
+                        values[1].trim(),
+                        values[2].trim(),
+                        Integer.parseInt(values[3].trim()),
+                        Integer.parseInt(values[0].trim()),
+                        (int) Float.parseFloat(values[5].trim()));
+
+                // Insert the car into carTree
+                boolean success = carTree.insertSingleKey(car);
+                if (!success) {
+                    System.out.println("Failed to insert entry: " + car.getBrand() + ", Mileage: " + car.getMileage());
+                }
+
+                // Print the carTree structure
+            //    printCarTree();
+            }
+        }
+
+    } catch (IOException e) {
+        e.printStackTrace();
+        throw new FileNotFoundException("File not found or error reading the file.");
+    }
+}
+
+
+    /**
+     * Get a list of cars with minimum mileage
+     * @return a list of cars of minimum mileage
+     */
+/*    @Override
+    public ArrayList<CarEntry> ListAboveThreshold(Integer bound) {
+        Iterator<CarEntry> iterator = carTree.iterator();
+        ArrayList<CarEntry> aboveThresholdCars = new ArrayList<>();
+        while (iterator.hasNext()) {
+            CarEntry car = iterator.next();
+            if (car.getMileage() >= bound) {
+                aboveThresholdCars.add(car);
+            }
+        }
+        return aboveThresholdCars;
+    }
+    */
+
+/* 
+@Override
+    public ArrayList<CarEntry> ListMinimumMilage() {
+        Iterator<CarEntry> iterator = carTree.iterator();
+        int minMileage = Integer.MAX_VALUE;
+        while (iterator.hasNext()) {
+            CarEntry car = iterator.next();
+            if (car.getMileage() < minMileage) {
+                minMileage = car.getMileage();
+            }
+        }
+        ArrayList<CarEntry> minMileageCars = new ArrayList<>();
+        iterator = carTree.iterator(); 
+        while (iterator.hasNext()) {
+            CarEntry car = iterator.next();
+            if (car.getMileage() == minMileage) {
+                minMileageCars.add(car);
+            }
+        }
+        return minMileageCars;
+    }
+    */
+/*
+@Override
+public ArrayList<CarEntry> ListMinimumMilage() {
+    Iterator<CarEntry> iterator = carTree.iterator();
+    int minMileage = Integer.MAX_VALUE;
+    ArrayList<CarEntry> minMileageCars = new ArrayList<>();
+
+    while (iterator.hasNext()) {
+        CarEntry car = iterator.next();
+        System.out.println("Iterating over: " + car);
+	if (car.getMileage() < minMileage) {
+            minMileage = car.getMileage();
+            minMileageCars.clear();
+            minMileageCars.add(car);
+        } else if (car.getMileage() == minMileage) {
+            minMileageCars.add(car);
+        }
+    }
+    return minMileageCars;
+}
+public void printTree() {
+    printTreeHelper((RBTNode<T>) root);
+}
+
+private void printTreeHelper(RBTNode<T> node) {
+    if (node == null) return;
+
+    // Traverse left subtree
+    printTreeHelper(node.getDownLeft());
+
+    // Print node data
+    System.out.println(node.data + (node.blackHeight == 0 ? "(Red)" : "(Black)"));
+
+    // Traverse right subtree
+    printTreeHelper(node.getDownRight());
+}
+
+*/
+/*public void printTree() {
+    if(carTree instanceof RedBlackTree) {
+        ((RedBlackTree<CarEntry>) carTree).printTree();
+    }
+}
+*/
+
+@Override
+public ArrayList<CarEntry> ListMinimumMilage() {
+//     System.out.println("Initial minimum mileage threshold: " + minMileage);
+
+     	System.out.println("Attempting to retrieve the car with the lowest mileage...");
+
+	Iterator<CarEntry> iterator = carTree.iterator();
+    int minMileage = Integer.MAX_VALUE;
+    ArrayList<CarEntry> minMileageCars = new ArrayList<>();
+
+    if(iterator.hasNext()) {
+    System.out.println("First item from iterator: " + iterator.next());
+    // Reset the iterator so the loop isn't affected.
+    iterator = carTree.iterator();
+}
+
+    while (iterator.hasNext()) {
+        CarEntry car = iterator.next();
+  //      System.out.println("Iterating over Car Brand: " + car.getBrand() + ", Model: " + car.getModel() + ", Mileage: " + car.getMileage());
+
+        if (car.getMileage() < minMileage) {
+            minMileage = car.getMileage();
+            minMileageCars.clear();
+            minMileageCars.add(car);
+
+    //        System.out.println("New minimum mileage found: " + minMileage);
+      //      System.out.println("Current car(s) with minimum mileage: " + minMileageCars);
+        } else if (car.getMileage() == minMileage) {
+            minMileageCars.add(car);
+        //    System.out.println("Additional car with minimum mileage: " + car);
+        }
+	//System.out.println("Determined minimum mileage: " + minMileage);
+//System.out.println("Cars with the determined minimum mileage: " + minMileageCars);
+
+    }
+
+    System.out.println("Final car(s) with minimum mileage: " + minMileageCars);
+    return minMileageCars;
+}
+
+
+    /**
+     * Get a list of cars with mileage at or above a specified limit
+     * @param newMileage the specified limit for the mileage
+     * @return a list of cars with specified limit in mileage
+     */
+    @Override
+    public ArrayList<CarEntry> ListAboveThreshold(Integer bound) {
+    Iterator<CarEntry> iterator = carTree.iterator();
+    ArrayList<CarEntry> aboveThresholdCars = new ArrayList<>();
+    while (iterator.hasNext()) {
+        CarEntry car = iterator.next();
+	System.out.println("Checking car with mileage: " + car.getMileage());
+
+        if (car.getMileage() >= bound) {
+            aboveThresholdCars.add(car);
+        }
+    }
+    return aboveThresholdCars;
+}
+
+    /*
+    public ArrayList<CarEntry> ListAboveThreshold(Integer bound) {
+        Iterator<CarEntry> iterator = carTree.iterator();
+        ArrayList<CarEntry> aboveThresholdCars = new ArrayList<>();
+        while (iterator.hasNext()) {
+            CarEntry car = iterator.next();
+            if (car.getMileage() >= bound) {
+                aboveThresholdCars.add(car);
+            }
+        }
+        return aboveThresholdCars;
+    }
+    */
+    /**
+     * Insert a car into the list of car collection
+     * @param Car object that needs to be inserted into the collection
+     */
+   /* @Override
+    
+    public void insertNewCar(CarEntry car) {
+        carTree.insertSingleKey(car);
+    }
+    */
+    @Override
+    public boolean insertNewCar(CarEntry car) {
+            System.out.println("Inserted: " + car);
+
+	    return carTree.insertSingleKey(car);
+    }
+
+    /**
+     * Return the number of car collection
+     */
+    public int numKeys() {
+            return carTree.numKeys();
+    }
+    public static void main(String[] args) {
+        Backend backend = new Backend(new IterableMultiKeyRBT<>());
+        Frontend frontend = new Frontend(backend);
+        frontend.mainMenu();
+    }
+
+}
